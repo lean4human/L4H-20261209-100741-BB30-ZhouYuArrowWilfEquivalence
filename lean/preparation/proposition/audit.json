@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 or n = 2 the list cannot contain three distinct selected values, so both avoider sets contain all permutations of [n].",
+      "clause": "permutations-and-avoidance",
+      "conclusion": "The conjunction with negated containment retains exactly the permutations in which the specified arrow pattern has no occurrence.",
+      "definitions": "List.range' 1 n contains the n consecutive values 1 through n. List.Perm makes its rearrangements exactly the one-line permutations of [n].",
+      "dependencies": "List.range' constructs the reference list, List.Perm compares its rearrangements, and Set.ncard takes the ordinary cardinality of each finite class.",
+      "hypotheses": "A member must have the same multiset of entries as the range list, so its entries are positive, distinct and exhaust [n].",
+      "nonvacuity": "There are only finitely many rearrangements of the range list. The reverse list avoids both patterns because each requires an increasing pair.",
+      "quantifiers": "At each admissible n the set comprehension tests every one-line list for membership. Avoidance rules out every witness to containment in that list.",
+      "scope_and_credit": "Zhou and Yu give the one-line convention and notation in §1 and use these two avoidance classes in §7. The Lean set records just a single specified pattern per class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final position the bound check sends the value to its block start. A singleton is sent to itself, and index zero is a record.",
+      "clause": "inverse-foata-map",
+      "conclusion": "The two branches read the selected block as a cycle with the last item sent back to its first, yielding exactly the inverse Foata map.",
+      "definitions": "The next item is the cycle successor when it exists and is not a new record. Otherwise the greatest record index at most i starts the current cycle.",
+      "dependencies": "List.idxOf finds a selected value and Nat.findGreatest finds the latest record using its bounded decidable predicate. Every relevant getD index lies within the list.",
+      "hypotheses": "Containment selects x from the permutation list. Thus idxOf x is a valid index, and distinct entries give one position for x.",
+      "nonvacuity": "For the paper's word 2537164 the blocks are (2), (53) and (7164). In the last block the rule sends 7 to 1 and 4 back to 7.",
+      "quantifiers": "The record test compares with every index j < i. Each arrow evaluates the inverse map on a selected value x whose position is unique.",
+      "scope_and_credit": "The paper cites Foata's first fundamental transformation in §1, pp. 1–2, and explicitly describes the inverse by inserting cycle boundaries at records.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values of x at rank zero and above k are unrestricted and unused by both instantiated patterns. The positions of the fixed-point ranks have no additional ordering constraint.",
+      "clause": "common-containment",
+      "conclusion": "An occurrence satisfies membership, value order, positional order and the inverse-Foata arrow conditions simultaneously. An occurrence in the paper extends to such an x by assigning arbitrary values outside its ranks.",
+      "definitions": "At k = 3, the adjacent inequalities give the strictly ordered triple. Sublist is equivalent to selecting strictly increasing positions whose entries are the mapped word.",
+      "dependencies": "The rank word is mapped using List.map, then tested by List.Sublist. Each arrow membership test uses the same inverse Foata function hat.",
+      "hypotheses": "All three selected values belong to the permutation, and the entries of either rank word and the endpoints of either arrow lie in the range one through three.",
+      "nonvacuity": "There is no witness when the list has fewer than three elements. In the identity word 123 the assignment x 1 = 1, x 2 = 2, x 3 = 3 witnesses both containments.",
+      "quantifiers": "There exists one function x whose values on ranks one through k serve as all witnesses. Every listed arrow is checked on that same assignment.",
+      "scope_and_credit": "The simultaneous conditions follow Zhou and Yu's §1 definition on page 3, which credits Berman and Tenner for introducing arrow patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three distinct values are required even though the subsequence has length two. The Sublist predicate permits gaps between its two entries.",
+      "clause": "increasing-pair-below-fixed-point",
+      "conclusion": "Negating this occurrence means that a permutation in the left class has no increasing pair of values below any selected fixed point of the inverse Foata map.",
+      "definitions": "The list [1, 2] maps to [x 1, x 2] in the Sublist condition. The sole arrow pair (3, 3) asks whether hat sends x 3 to itself.",
+      "dependencies": "The left cardinality instantiates the shared avoiders definition, which delegates the positional condition to List.Sublist and the arrow to hat.",
+      "hypotheses": "With k = 3 the successive inequalities impose x 1 < x 2 < x 3 and the membership conditions put all three values in the list.",
+      "nonvacuity": "The word 123 realizes the occurrence at n = 3 because its three entries are singleton cycles and the pair 1, 2 occurs in order.",
+      "quantifiers": "Contains existentially chooses a common assignment x. Its restrictions at ranks one, two and three are precisely the three selected values.",
+      "scope_and_credit": "This specializes Zhou and Yu's §1 containment to the first pattern in §7, paragraph 3. Theorem 3.1 gives its individual count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed point is required to belong to the list and no position for it is prescribed by the Sublist condition. For n < 3 there is no valid triple.",
+      "clause": "increasing-pair-above-fixed-point",
+      "conclusion": "The right class consists of permutations with no increasing pair of values above a selected fixed point of the inverse Foata map.",
+      "definitions": "The list [2, 3] selects [x 2, x 3] in one-line order. The pair (1, 1) tests whether the smallest selected value x 1 is fixed by hat.",
+      "dependencies": "The right cardinality uses the same avoiders, Contains and hat as the left. The indices in the word and the arrow are specialized independently.",
+      "hypotheses": "All three ranked values must belong to p and be strictly increasing by rank. The two higher values must occur in the prescribed order.",
+      "nonvacuity": "The word 1324 has inverse Foata cycles (1)(32)(4). It contains this pattern with fixed point 1 and the nonadjacent pair 3, 4.",
+      "quantifiers": "The same existential assignment supplies three values and is shared by both the ordered subsequence condition and the fixed-point condition.",
+      "scope_and_credit": "This is the second pattern in Zhou and Yu's §7 question, with its separate enumeration in Theorem 5.5 and equation (5.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes n = 1 and n = 2, where both sides are n factorial because there is no triple of distinct selected values. It excludes degree zero.",
+      "clause": "all-positive-degrees",
+      "conclusion": "The registered proposition asserts the positive equinumerosity in every allowed degree. The paper leaves the method of proof open.",
+      "definitions": "Arrow-Wilf equivalence is equality of the cardinalities of the two avoidance classes in each degree, as defined in §1 on page 3.",
+      "dependencies": "The target uses the two instances of avoiders and Mathlib Set.ncard. A separate proof can compare enumeration formulas as permitted by the source.",
+      "hypotheses": "The only outer hypothesis is positivity of n. Both inner domains are permutations of the same [n] filtered by their respective containment conditions.",
+      "nonvacuity": "Each side is finite as a subset of the rearrangements of a finite list, so ncard measures actual sizes. The avoidance tests already act at degree three.",
+      "quantifiers": "The outer universal quantifier and the hypothesis 1 ≤ n cover precisely every positive integer, including values beyond the authors' numerical checks.",
+      "scope_and_credit": "Zhou and Yu pose the equivalence in §7, page 17. Their Theorems 3.1 and 5.5 establish the two individual enumeration formulas.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e6f87b1a70df21b11fe7aa7445b5b15c8febe718ec01a31df955b04d128bdbd",
+  "repository": "lean4human/L4H-20261209-100741-BB30-ZhouYuArrowWilfEquivalence",
+  "reviewer_operation": "site-review-3AiDcrr_SQ2-_lGxsELX08ixJlADKHURHh_muJJjVdM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source defines the permutations of [n], the inverse Foata map, the simultaneous subsequence and arrow conditions, and avoidance in §1. The frozen source specifies each of the two size-three patterns and the equality for every n ≥ 1. The six clauses account for those definitions and the full §7 proof obligation. In §7 the authors explicitly allow a direct bijection or any other proof of equivalence.",
+  "source_digest": "41250ae6c957770d382c0c435150ac68bbd8325fe9807da9f15ba66799930a25",
+  "target_id": "proposition"
+}
