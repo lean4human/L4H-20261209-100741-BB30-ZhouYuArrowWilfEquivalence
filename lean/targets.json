@@ -24,6 +24,30 @@
           "value": "若这两个模式等价，则两类排列的计数序列相同，定理 3.1 与定理 5.5 中的任一个公式都可用于计算这两类排列的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 and n = 2 every permutation avoids both size-three patterns. A terminal entry wraps to the start of its cycle, and a singleton cycle fixes its value.",
+        "correspondence": {
+          "conclusion": "For every positive degree the number of (12; 3 → 3) avoiders equals the number of (23; 1 → 1) avoiders.",
+          "correspondence": "Sublist encodes increasing positions, the ranked assignment encodes strictly increasing values, and hat follows the cycles cut at records. The finite sets so defined give the source cardinalities.",
+          "definitions": "A list that permutes the range 1 through n is a one-line permutation. Containment combines an ordered subsequence of selected ranks with their arrow in the inverse Foata map.",
+          "hypotheses": "The degree is a positive integer. Each occurrence uses three distinct values belonging to the permutation, indexed in increasing order of value.",
+          "reviewer": "site-review-3AiDcrr_SQ2-_lGxsELX08ixJlADKHURHh_muJJjVdM",
+          "scope": "The §7 paragraph asks for equinumerosity and allows a bijection or any other method. The (32; 1 → 3) enumeration in the opening paragraph is a separate question.",
+          "source_statement": "Zhou and Yu, arXiv:2609.29392v1, §7, page 17, paragraph beginning “We also record an intriguing observation.” The definitions are in §1, pages 1–3."
+        },
+        "dependencies": "The target uses Mathlib list permutations, ranges, Sublist and set cardinality, together with a bounded greatest-record search for the inverse Foata map.",
+        "domains": "The outer degree is a natural with 1 ≤ n. Permutations are lists using every value in [n] exactly once, and the ranks of each occurrence are 1, 2 and 3.",
+        "evidence": {
+          "audit_sha256": "94ec6a7195c0b7790a4c95a759d6a915aeb237e543a5447d3cb0db01dcbaabc2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e6f87b1a70df21b11fe7aa7445b5b15c8febe718ec01a31df955b04d128bdbd"
+        },
+        "nonvacuity": "The finite permutation domain makes ncard the actual cardinality. At each n the descending permutation avoids both patterns because it has no increasing pair.",
+        "preparer": "site-publication-12438b6fe4ceba24b4d47383cc7b263aaac06d89",
+        "reviewer": "site-review-3AiDcrr_SQ2-_lGxsELX08ixJlADKHURHh_muJJjVdM",
+        "source_sha256": "41250ae6c957770d382c0c435150ac68bbd8325fe9807da9f15ba66799930a25",
+        "target_digest": "0743242cbba42bd0c91a180f783c843d6c79b885c9e309e585fba2357fd20242"
+      },
       "source": {
         "authors": [
           "Robin D.P. Zhou",
@@ -35,7 +59,7 @@
         "revision": "12438b6fe4ceba24b4d47383cc7b263aaac06d89",
         "sha256": "41250ae6c957770d382c0c435150ac68bbd8325fe9807da9f15ba66799930a25"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0743242cbba42bd0c91a180f783c843d6c79b885c9e309e585fba2357fd20242"
     }
   }
