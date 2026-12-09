@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100741-BB30-ZhouYuArrowWilfEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $S_n(\\alpha)$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$ that avoid the arrow pattern $\\alpha$. Are $(12;3\\to3)$ and $(23;1\\to1)$ arrow-Wilf-equivalent? In other words, does\n$$\n\\bigl|S_n(12;3\\to3)\\bigr|=\\bigl|S_n(23;1\\to1)\\bigr|\n$$\nhold for every integer $n\\ge1$?",
+          "title": "Arrow-Wilf equivalence of (12; 3 → 3) and (23; 1 → 1)",
+          "value": "The equivalence would identify the two counting sequences and let either of the formulas in Theorems 3.1 and 5.5 enumerate both avoidance classes."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $S_n(\\alpha)$ 为 $[n]=\\{1,\\ldots,n\\}$ 上所有避开箭头模式 $\\alpha$ 的排列组成的集合。$(12;3\\to3)$ 与 $(23;1\\to1)$ 是否箭头 Wilf 等价？也就是说，是否对每个整数 $n\\ge1$ 都有\n$$\n\\bigl|S_n(12;3\\to3)\\bigr|=\\bigl|S_n(23;1\\to1)\\bigr|\n$$",
+          "title": "箭头模式 (12; 3 → 3) 与 (23; 1 → 1) 的箭头 Wilf 等价性",
+          "value": "若这两个模式等价，则两类排列的计数序列相同，定理 3.1 与定理 5.5 中的任一个公式都可用于计算这两类排列的个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robin D.P. Zhou",
+          "Xinyang Yu"
+        ],
+        "locator": "arXiv:2609.29392v1, §7, p. 17, third paragraph, beginning “We also record an intriguing observation.” Definitions in §1, pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Zhou and Yu give formulas for the two avoidance counts in Theorems 3.1 and 5.5. They report agreement in the cases they tested and leave the equality for all positive n open in §7.",
+        "revision": "12438b6fe4ceba24b4d47383cc7b263aaac06d89",
+        "sha256": "41250ae6c957770d382c0c435150ac68bbd8325fe9807da9f15ba66799930a25"
+      },
+      "state": "preparing",
+      "target_digest": "0743242cbba42bd0c91a180f783c843d6c79b885c9e309e585fba2357fd20242"
+    }
+  }
 }
